@@ -31,6 +31,8 @@ tests:
     assert:
       - type: icontains
         value: "mockups"
+      - type: python
+        value: "50 <= len(output.split()) <= 200"
       - type: llm-rubric
         value: "The email uses a casual tone with contractions and short sentences"
  
