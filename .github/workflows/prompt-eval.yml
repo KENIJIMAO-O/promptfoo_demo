@@ -2,7 +2,7 @@ name: 'Prompt Evaluation'
 on:
   pull_request:
     paths:
-      - 'prompts/**'
+      - 'promptfooconfig.yaml'
 jobs:
   evaluate:
     runs-on: ubuntu-latest
@@ -18,9 +18,9 @@ jobs:
           path: |
             ~/.promptfoo/cache
             .promptfoo-cache
-          key: ${{ runner.os }}-promptfoo-${{ hashFiles('prompts/**') }}-${{ github.sha }}
+          key: ${{ runner.os }}-promptfoo-${{ hashFiles('promptfooconfig.yaml') }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-promptfoo-${{ hashFiles('prompts/**') }}-
+            ${{ runner.os }}-promptfoo-${{ hashFiles('promptfooconfig.yaml') }}-
             ${{ runner.os }}-promptfoo-
  
       - name: Run promptfoo evaluation
